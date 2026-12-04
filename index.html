@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MISS LAIBA</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="portrait" aria-label="An animated portrait drawn with ASCII characters"></canvas>
+  <h1 id="nameplate">MISS LAIBA</h1>
+
+  <div id="controls" class="controls" aria-label="Portrait controls">
+    <button id="camera-start" type="button">Start webcam</button>
+    <button id="camera-stop" type="button" hidden>Stop webcam</button>
+    <button id="smile-toggle" type="button" aria-pressed="true">Webcam expression: ON</button>
+    <span id="mode-status" role="status">PHOTO MODE</span>
+  </div>
+  <video id="camera-source" autoplay playsinline muted hidden></video>
+  <div id="toast" hidden></div>
+
+  <script src="portrait.js"></script>
+  <!-- Bundled portrait + eye calibration; included in this ZIP. -->
+  <script src="my-portrait.js" onerror="this.remove()"></script>
+  <script src="lock.js"></script>
+  <script src="animated-ascii.js"></script>
+  <!-- The browser module loads with the page; the face model initializes only when webcam mode starts. -->
+  <script type="module" src="face-tracking.js"></script>
+</body>
+</html>
