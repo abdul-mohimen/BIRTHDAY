@@ -69,6 +69,22 @@ the letter in `#note`). Those are page furniture — edit them freely; there is 
 | `R` | Replay the reveal |
 | `P` | Choose a replacement photo (kept in this browser only) |
 
+## Put it online (Railway, Render, Fly, VPS)
+
+The folder ships with a zero-dependency server, so any host that runs `npm start` will serve it:
+
+    npm start          # → http://localhost:8080
+
+- `server.js` — serves only the page's own files (internals and dotfiles return 404) and has a
+  `/healthz` route for platform health checks.
+- `railway.json` — Nixpacks build, `node server.js` start command, `/healthz` healthcheck.
+- `package.json` — `start` script and Node ≥ 18.
+
+**Railway still shows an old page?** It is almost always watching a branch (`main`) that does not
+have this work yet — a Railway service deploys **one branch only**, and side branches are invisible
+to it. Merge the PR into `main` (or point the service at this branch in *Settings → Source → Branch*),
+then redeploy. Full checklist in [DEPLOY.md](DEPLOY.md).
+
 ## Files
 
 | File | What it is |
@@ -82,6 +98,9 @@ the letter in `#note`). Those are page furniture — edit them freely; there is 
 | `my-portrait.js` | **Encrypted** portrait + name + dedication (the only file with the image) |
 | `portrait.js` | Fallback settings used when no portrait is bundled |
 | `tools/lock-portrait.js` | Re-locks a photo with a new code/settings/dedication |
+| `server.js` | Zero-dependency static server + `/healthz` for hosting |
+| `package.json` · `railway.json` · `Procfile` | `npm start` and Railway service config |
+| `DEPLOY.md` | Step-by-step deploy + "why is my deploy stale" checklist |
 
 ## A note on privacy
 
