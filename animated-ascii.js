@@ -18,8 +18,8 @@
   const SCRAMBLE = "!<>-_\\/[]{}=+*^?#%@$&01";
   const FONT = "'Courier New', ui-monospace, Menlo, monospace";
   const CHAR_ASPECT = 0.6;             // monospace glyph width ÷ height
-  const CHAR_SIZE = 7.4;               // slightly smaller cells preserve more facial detail
-  const REVEAL_SECONDS = 3.4;
+  const CHAR_SIZE = 5.9;               // small cells keep eyes, lashes and hijab texture readable
+  const REVEAL_SECONDS = 3.0;
   const SHARPEN_AMOUNT = 0.72;         // mild unsharp mask at character-grid resolution
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -106,8 +106,10 @@
     if (!srcW || !srcH) return;
     const crop = cameraActive && liveCrop ? liveCrop : { x: 0, y: 0, w: srcW, h: srcH };
     const imgAspect = crop.w / crop.h;
-    const portraitH = W >= H ? stage.h * (imgAspect > 1 ? 1.0 : 1.1) : Math.min(stage.h * 0.9, (stage.w * 0.96) / imgAspect);
-    rows = clamp(Math.round(portraitH / CHAR_SIZE), 72, 170);   // extra rows retain facial detail
+    const portraitH = W >= H
+      ? stage.h * (imgAspect > 1 ? 1.0 : 1.12)
+      : Math.min(stage.h * 0.98, (stage.w * 1.30) / imgAspect);
+    rows = clamp(Math.round(portraitH / CHAR_SIZE), 80, 230);   // extra rows retain facial detail
     cols = Math.round((rows * imgAspect) / CHAR_ASPECT);
     cellH = portraitH / rows; cellW = cellH * CHAR_ASPECT;
     offsetX = stage.x + (stage.w - cols * cellW) / 2;
@@ -192,7 +194,7 @@
         const base = lumAt(c, r);
         const detail = base - localMean(c, r);
         const inHand = hand && pointInPoly(c / cols, r / rows, hand);
-        const lum = clamp(base + detail * 1.6, 0, 1);
+        const lum = clamp(base + detail * 1.25, 0, 1);
 
         const cell = { c, r, R, G, B, lum };
         if (mouth) {
@@ -757,6 +759,8 @@
   const DB_STORE = "portraits";
   let activeObjectUrl = null;
   const changePhotoButton = document.getElementById("change-photo");
+  const controlsBar = document.getElementById("controls");
+  if (controlsBar && !controlsBar.hidden) controlsBar.classList.add("is-static");
 
   function openPortraitDB() {
     return new Promise((resolve, reject) => {
