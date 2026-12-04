@@ -2,32 +2,107 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MISS LAIBA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>A Private Portrait</title>
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#050506" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Nastaliq+Urdu:wght@400;600&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <canvas id="portrait" aria-label="An animated portrait drawn with ASCII characters"></canvas>
-  <h1 id="nameplate">MISS LAIBA</h1>
 
-  <div id="controls" class="controls" aria-label="Portrait controls">
+  <!-- What the reader sees once the portrait is opened. -->
+  <figure id="tribute" aria-label="Dedication">
+    <p id="quote" aria-live="polite">Quiet strength, written in every line.</p>
+    <h1 id="nameplate">MISS LAIBA</h1>
+    <p id="dedication" lang="ur" dir="rtl">ہر نظر میں ادب، ہر لفظ میں احترام</p>
+    <figcaption id="credit">GRACE · PATIENCE · QUIET STRENGTH</figcaption>
+    <button id="note-open" type="button" class="note-open">
+      <span>Read the note</span>
+    </button>
+  </figure>
+
+  <!-- A short letter, opened only when asked for. -->
+  <div id="note" class="note" role="dialog" aria-modal="true" aria-labelledby="note-title" hidden>
+    <div class="note__card">
+      <p class="note__kicker">FOR MISS LAIBA</p>
+      <h2 id="note-title" class="note__title">A few words, kept quietly</h2>
+      <div class="note__rule" aria-hidden="true"><i></i></div>
+      <div class="note__body">
+        <p>Kuch naam sirf naam nahi hote — woh ek lehja hote hain. Miss Laiba, aap ka naam
+          sunte hi sukoon ka sa ehsaas hota hai: sabr, tameez aur khud par yaqeen.</p>
+        <p>Aap ki mohabbat muhazzab hai, aap ki khamoshi bharpoor hai. Jo aap ko jaanta hai
+          woh jaanta hai ke izzat kamai nahi jaati — woh kirdaar se zahir hoti hai.</p>
+        <p lang="ur" dir="rtl" class="note__urdu">آپ جیسا کوئی نہیں — اللہ آپ کو ہمیشہ خوش رکھے۔</p>
+      </div>
+      <p class="note__sign">— with respect, always</p>
+      <button id="note-close" type="button" class="note__close">Close</button>
+    </div>
+  </div>
+
+  <div id="controls" class="controls" aria-label="Portrait controls" hidden>
+    <button id="change-photo" type="button">Photo</button>
     <button id="camera-start" type="button">Start webcam</button>
     <button id="camera-stop" type="button" hidden>Stop webcam</button>
     <button id="smile-toggle" type="button" aria-pressed="true">Webcam expression: ON</button>
     <span id="mode-status" role="status">PHOTO MODE</span>
   </div>
+  <input id="picker" type="file" accept="image/*" hidden />
   <video id="camera-source" autoplay playsinline muted hidden></video>
   <div id="toast" hidden></div>
 
+  <!-- The gate: an elegant cover that asks for the access code before the portrait appears. -->
+  <div id="lock" class="gate">
+    <div class="gate__aura" aria-hidden="true"></div>
+    <div class="gate__halo" aria-hidden="true"></div>
+
+    <div class="gate__panel">
+      <section id="gate-cover" class="gate__cover">
+        <p class="gate__eyebrow">A PRIVATE PORTRAIT</p>
+        <div class="locket" aria-hidden="true">
+          <span class="locket__ring"></span>
+          <span class="locket__monogram">ML</span>
+          <span class="locket__shine"></span>
+        </div>
+        <h1 class="gate__title">Miss Laiba</h1>
+        <p class="gate__urdu" lang="ur" dir="rtl">ادب سے لکھا ہوا ایک نام</p>
+        <p class="gate__line">Grace in silence. Strength in modesty.</p>
+        <div class="gate__rule" aria-hidden="true"><i></i></div>
+        <button id="gate-open" class="gate__cta" type="button">
+          <span>Tap to open</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 14 9.9l6.5.1-5.2 3.9 1.9 6.3-5.2-3.9-5.2 3.9 1.9-6.3L3.5 10l6.5-.1z"/></svg>
+        </button>
+        <p class="gate__hint">A keepsake, kept for one person</p>
+      </section>
+
+      <form id="gate-form" class="gate__form" hidden autocomplete="off" novalidate>
+        <p class="gate__eyebrow">THE NAME IS THE KEY</p>
+        <label class="gate__label" for="lock-code">ACCESS CODE</label>
+        <div class="gate__field">
+          <input id="lock-code" name="code" type="text" inputmode="text" maxlength="16"
+                 autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false"
+                 aria-describedby="lock-msg" placeholder="· · · · ·" />
+        </div>
+        <button id="lock-go" class="gate__unlock" type="submit">
+          <span>Open</span>
+        </button>
+        <small id="lock-msg" role="alert"></small>
+        <button id="gate-back" class="gate__back" type="button">← back</button>
+      </form>
+    </div>
+
+    <p class="gate__foot">Her name opens the door.</p>
+  </div>
+
   <script src="portrait.js"></script>
-  <!-- Bundled portrait + eye calibration; included in this ZIP. -->
+  <!-- Bundled portrait, encrypted with the access code. -->
   <script src="my-portrait.js" onerror="this.remove()"></script>
   <script src="lock.js"></script>
   <script src="animated-ascii.js"></script>
+  <script src="tribute.js"></script>
   <!-- The browser module loads with the page; the face model initializes only when webcam mode starts. -->
   <script type="module" src="face-tracking.js"></script>
 </body>
